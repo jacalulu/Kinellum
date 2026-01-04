@@ -11,14 +11,17 @@ import { useStore } from '@/lib/store';
 import { Loader2, Clapperboard } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export function ClientApp() {
+import { SessionProvider } from 'next-auth/react';
+// ... existing imports
+
+export function ClientApp({ session }: { session: any }) {
     useMockAnalysis();
     const { mediaItems, mode, setMode } = useStore();
 
     const isAllReady = mediaItems.length > 0 && mediaItems.every(i => i.status === 'ready');
 
     return (
-        <>
+        <SessionProvider session={session}>
             <GlobalProgressBar />
             <CanvasView />
             <NarrativeDirector />
@@ -71,6 +74,6 @@ export function ClientApp() {
                     <AgentInterface />
                 </div>
             </div>
-        </>
+        </SessionProvider>
     );
 }

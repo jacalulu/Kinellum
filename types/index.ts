@@ -2,7 +2,7 @@ export interface MediaItem {
     id: string;
     url: string;
     type: 'photo' | 'video';
-    file: File; // Keep reference to raw file for initial preview
+    file?: File; // Keep reference to raw file for initial preview (optional for remote items)
     metadata?: {
         date?: string;
         location?: {

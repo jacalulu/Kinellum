@@ -1,6 +1,9 @@
 import { ClientApp } from '@/components/ClientApp';
+import { auth } from '@/auth';
 
-export default function Home() {
+export default async function Home() {
+  const session = await auth();
+
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100 selection:bg-blue-500/30">
       {/* Header */}
@@ -11,11 +14,17 @@ export default function Home() {
           </h1>
           <div className="flex items-center gap-4 text-sm text-slate-500">
             <span>Phase 1: Ingestion</span>
+            {session?.user && (
+              <div className="flex items-center gap-2">
+                {session.user.image && <img src={session.user.image} className="w-6 h-6 rounded-full" alt="User" />}
+                <span className="hidden sm:inline">{session.user.name}</span>
+              </div>
+            )}
           </div>
         </div>
       </header>
 
-      <ClientApp />
+      <ClientApp session={session} />
     </main>
   );
 }
